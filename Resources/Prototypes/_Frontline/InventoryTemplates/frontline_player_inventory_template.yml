@@ -1,5 +1,5 @@
 - type: inventoryTemplate
-  id: frontline_player
+  id: FrontlinePlayer
   slots:
   - name: shoes
     slotTexture: shoes

@@ -15,7 +15,7 @@ public sealed partial class InventoryComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     [ViewVariables] // use the API method
-    public ProtoId<InventoryTemplatePrototype> TemplateId = "frontline_player"; // Frontline
+    public ProtoId<InventoryTemplatePrototype> TemplateId = "FrontlinePlayer"; // Frontline
 
     /// <summary>
     /// For setting the TemplateId.
