@@ -15,8 +15,8 @@ RELEASE_DIR = "release"
 # CONFIGURATION PARAMETERS
 # Forks should change these to publish to their own infrastructure.
 #
-ROBUST_CDN_URL = "https://wizards.cdn.spacestation14.com/"
-FORK_ID = "wizards"
+# ROBUST_CDN_URL = "https://wizards.cdn.spacestation14.com/" # Frontline - CDN gets set via env var
+FORK_ID = "frontline"
 
 def get_publish_token() -> str:
     try:
@@ -24,6 +24,11 @@ def get_publish_token() -> str:
     except KeyError:
         raise RuntimeError("PUBLISH_TOKEN is not set")
 
+def get_cdn_url() -> str:
+    try:
+        return os.environ["CDN_URL"]
+    except KeyError:
+        raise RuntimeError("CDN_URL is not set")
 
 def simulate_publish(fork_id: str, version: str) -> None:
     print(f"[DRY RUN] Would publish version {version} to Robust.CDN fork '{fork_id}'")
@@ -61,7 +66,7 @@ def main():
     headers = {
         "Content-Type": "application/json"
     }
-    resp = session.post(f"{ROBUST_CDN_URL}fork/{fork_id}/publish/start", json=data, headers=headers)
+    resp = session.post(f"{get_cdn_url()}fork/{fork_id}/publish/start", json=data, headers=headers) # Frontline - CDN gets set via env vars
     resp.raise_for_status()
     print("Publish successfully started, adding files...")
 
@@ -73,7 +78,7 @@ def main():
                 "Robust-Cdn-Publish-File": os.path.basename(file),
                 "Robust-Cdn-Publish-Version": VERSION
             }
-            resp = session.post(f"{ROBUST_CDN_URL}fork/{fork_id}/publish/file", data=f, headers=headers)
+            resp = session.post(f"{get_cdn_url()}fork/{fork_id}/publish/file", data=f, headers=headers) # Frontline - CDN gets set via env vars
 
         resp.raise_for_status()
 
@@ -85,7 +90,7 @@ def main():
     headers = {
         "Content-Type": "application/json"
     }
-    resp = session.post(f"{ROBUST_CDN_URL}fork/{fork_id}/publish/finish", json=data, headers=headers)
+    resp = session.post(f"{get_cdn_url()}fork/{fork_id}/publish/finish", json=data, headers=headers) # Frontline - CDN gets set via env vars
     resp.raise_for_status()
 
     print("SUCCESS!")
